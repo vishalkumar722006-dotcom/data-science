@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>India Job Market & Employment Analytics</title>
+<style>
+:root{--bg:#EEF3F9;--card:#fff;--bd:#D3DDEA;--tx:#0B1B33;--mut:#5B6B85;--teal:#0D9488;--amb:#D97706;--slate:#94A3B8;--trk:#E3EAF3;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0B1B33;--card:#10264A;--bd:#1F3B66;--tx:#E6F0FF;--mut:#B8C7E0;--teal:#14B8A6;--amb:#F59E0B;--trk:#1A3560}}
+:root[data-theme="dark"]{--bg:#0B1B33;--card:#10264A;--bd:#1F3B66;--tx:#E6F0FF;--mut:#B8C7E0;--teal:#14B8A6;--amb:#F59E0B;--trk:#1A3560}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:13px/1.4 "Segoe UI",system-ui,sans-serif}
+.wrap{max-width:1280px;margin:0 auto;padding:16px}
+header{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;margin-bottom:12px}
+h1{font-size:22px;margin:0;font-weight:600}header p{margin:2px 0 0;color:var(--mut)}
+nav{display:flex;gap:6px;flex-wrap:wrap}
+button,select{font:inherit;color:var(--tx);background:var(--card);border:1px solid var(--bd);border-radius:8px;padding:7px 12px;cursor:pointer}
+nav button.on{background:var(--teal);border-color:var(--teal);color:#fff}
+.slic{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px}.slic label{color:var(--mut);display:flex;gap:6px;align-items:center}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:12px}
+.kpi{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:12px 14px;border-left:3px solid var(--teal)}
+.kpi b{display:block;font-size:24px;font-weight:600;color:var(--teal)}.kpi span{color:var(--mut)}
+.page{display:none;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:12px}.page.on{display:grid}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:14px;min-width:0}
+.card h3{margin:0 0 2px;font-size:13px;font-weight:600}.card small{display:block;color:var(--mut);margin-bottom:10px}
+.row{display:grid;grid-template-columns:120px 1fr 96px;gap:8px;align-items:center;margin:5px 0;border-radius:6px}
+.row[data-k]{cursor:pointer}.row[data-k]:hover,.row.act{background:var(--trk)}
+.lb{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.val{text-align:right;color:var(--mut);font-variant-numeric:tabular-nums}
+.tr{height:14px;background:var(--trk);border-radius:7px;overflow:hidden;display:flex}.fb{background:var(--teal);height:100%}
+.s0{background:var(--teal)}.s1{background:var(--amb)}.s2{background:var(--slate)}
+.leg{display:flex;gap:14px;flex-wrap:wrap;margin-top:8px;color:var(--mut)}.leg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px}
+.donut{display:flex;align-items:center;gap:18px;flex-wrap:wrap}.ring{width:150px;height:150px;border-radius:50%;display:grid;place-items:center}
+.ring div{width:96px;height:96px;border-radius:50%;background:var(--card);display:grid;place-items:center;text-align:center;font-size:20px;font-weight:600}
+.ring small{margin:0;font-weight:400}
+.mx{max-height:340px;overflow:auto}table{width:100%;border-collapse:collapse}th,td{padding:5px 8px;text-align:right;border-bottom:1px solid var(--bd)}th:first-child,td:first-child{text-align:left}th{color:var(--mut);font-weight:500;position:sticky;top:0;background:var(--card)}
+.ins li{margin:7px 0}.note{color:var(--mut)}footer{margin-top:14px;color:var(--mut);text-align:center}
+svg text{fill:var(--mut);font-size:10px}
+</style></head><body><div class="wrap">
+<div class="card" id="ld"><h3>Step 1: choose your Excel file</h3><small>Select Dataset dsa.xlsx (sheet Large_Dataset_1500). The file is read in your browser only.</small><input type="file" id="fi" accept=".xlsx"></div>
+<div id="app" style="display:none">
+<header><div><h1>India Job Market & Employment Analytics</h1><p>Synthetic practice data: 1,500 records, survey years 2019-20 to 2023-24</p></div><nav id="nav"></nav></header>
+<div class="slic" id="slic"></div><div class="kpis" id="kpis"></div>
+<div class="page on" id="p0">
+ <div class="card"><h3>Labour status distribution</h3><small>Share of all records in the current selection</small><div id="donut" class="donut"></div></div>
+ <div class="card"><h3>Trend by survey year</h3><small>Employment share and sample unemployment rate (unemployed ÷ labour force)</small><div id="trend"></div></div>
+ <div class="card"><h3>Top 10 states by employed records</h3><small>Click a state to filter the whole report</small><div id="topst"></div></div>
+ <div class="card"><h3>Labour status by gender</h3><small>100% stacked, % of records</small><div id="gstack"></div></div>
+ <div class="card"><h3>Rural vs urban</h3><small>100% stacked, % of records</small><div id="astack"></div></div>
+</div>
+<div class="page" id="p1">
+ <div class="card"><h3>Average earnings by education</h3><small>Employed records only; bars start at ₹0</small><div id="eEdu"></div></div>
+ <div class="card"><h3>Average earnings by industry</h3><small>Employed records only</small><div id="eInd"></div></div>
+ <div class="card"><h3>Average earnings by gender</h3><small>Differences are small in this sample</small><div id="eGen"></div></div>
+ <div class="card"><h3>Average earnings by age group</h3><small>Employed records only</small><div id="eAge"></div></div>
+ <div class="card"><h3>Average earnings, rural vs urban</h3><small>Practically equal in the full sample</small><div id="eAre"></div></div>
+ <div class="card"><h3>Average earnings by survey year</h3><small>Employed records only</small><div id="eYr"></div></div>
+</div>
+<div class="page" id="p2">
+ <div class="card"><h3>Labour status by age group</h3><small>% of records; n shown at right</small><div id="dAge"></div></div>
+ <div class="card"><h3>Labour status by education</h3><small>% of records; n shown at right</small><div id="dEdu"></div></div>
+ <div class="card"><h3>Employed records by industry</h3><small>Industry is only meaningful for employed people</small><div id="dInd"></div></div>
+ <div class="card"><h3>State-wise labour status</h3><small>States with n&lt;30 are marked ⚠ (too small for percentages)</small><div class="mx" id="mx"></div></div>
+</div>
+<div class="page" id="p3"><div class="card"><h3>Findings for the current selection</h3><small>Calculated live from the data; changes with the filters</small><ul class="ins" id="ins"></ul></div>
+ <div class="card"><h3>Data limitations</h3><small>Read before quoting any number</small><ul class="ins note">
+ <li>All 1,500 records are synthetic practice data, not real PLFS respondents. Nothing here is an official estimate.</li>
+ <li>Unemployment rate here is a sample-based measure: unemployed ÷ (employed + unemployed).</li>
+ <li>11 of 30 states have fewer than 30 records, so state comparisons are unreliable.</li>
+ <li>Earnings exist only for employed records. Blanks were kept, never set to 0.</li>
+ <li>No survey weights were applied.</li></ul></div></div>
+<footer>Synthetic practice data (1,500 records). Not actual PLFS respondents; not official estimates or measured state unemployment rates.</footer>
+</div></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script>
+function start(D,M){
+const F={y:null,s:null,a:null,g:null},K={y:0,s:1,a:2,g:3};
+const $=id=>document.getElementById(id),n0=n=>n.toLocaleString('en-IN'),inr=n=>'₹'+Math.round(n).toLocaleString('en-IN'),pc=x=>(x*100).toFixed(1)+'%',dv=(a,b)=>b?a/b:0;
+const pages=['Employment overview','Salary & earnings','Demographics & industry','Insights'];let cur=0;
+$('nav').innerHTML=pages.map((p,i)=>`<button data-p="${i}">${p}</button>`).join('');
+const sl=[['y','Survey year','y'],['s','State/UT','s'],['g','Gender','g'],['a','Area','a']];
+$('slic').innerHTML=sl.map(([k,t,m])=>`<label>${t}<select data-f="${k}"><option value="">All</option>${M[m].map((v,i)=>`<option value="${i}">${v}</option>`).join('')}</select></label>`).join('')+'<button id="rst">Clear filters</button>';
+const rows=()=>D.filter(r=>Object.keys(F).every(k=>F[k]==null||r[K[k]]==F[k]));
+const ag=rs=>{let e=0,u=0,o=0,s=0,c=0;for(const r of rs){if(r[7]==0){e++;if(r[8]!=null){s+=r[8];c++}}else if(r[7]==1)u++;else o++}return{n:rs.length,e,u,o,c,avg:c?s/c:0,ur:dv(u,e+u)}};
+const by=(rs,i)=>{const m={};for(const r of rs)(m[r[i]]=m[r[i]]||[]).push(r);return m};
+const emp=rs=>rs.filter(r=>r[7]==0);
+function hbar(id,items,fk,fmt){const mx=Math.max(...items.map(x=>x.v),1);$(id).innerHTML=items.map(x=>`<div class="row${fk&&F[fk]==x.i?' act':''}"${fk?` data-k="${fk}" data-v="${x.i}"`:''}><span class="lb" title="${x.k}">${x.k}</span><div class="tr"><div class="fb" style="width:${x.v/mx*100}%"></div></div><span class="val">${fmt(x)}</span></div>`).join('')}
+function stack(id,groups,fk){$(id).innerHTML=groups.map(g=>{const a=ag(g.rs),t=a.n||1;return`<div class="row${fk&&F[fk]==g.i?' act':''}"${fk?` data-k="${fk}" data-v="${g.i}"`:''}><span class="lb">${g.k}</span><div class="tr"><div class="s0" style="width:${a.e/t*100}%"></div><div class="s1" style="width:${a.u/t*100}%"></div><div class="s2" style="width:${a.o/t*100}%"></div></div><span class="val">${pc(a.e/t)} · n=${n0(a.n)}</span></div>`}).join('')+legend()}
+const legend=()=>`<div class="leg"><span><i class="s0"></i>Employed</span><span><i class="s1"></i>Unemployed</span><span><i class="s2"></i>Outside labour force</span></div>`;
+const grp=(rs,i,key)=>{const m=by(rs,i);return M[key].map((k,j)=>({k,i:j,rs:m[j]||[]}))};
+function earnBars(id,rs,i,key,fk,sort){let it=grp(emp(rs),i,key).map(g=>{const a=ag(g.rs);return{k:g.k,i:g.i,v:a.avg,n:a.c}});if(sort)it.sort((a,b)=>b.v-a.v);hbar(id,it,fk,x=>x.n?`${inr(x.v)} · n=${x.n}`:'no data')}
+function line(rs){const W=420,H=170,p=28,ys=M.y.map((_,j)=>ag(rs.filter(r=>r[0]==j)));const S=[{l:'Employment share',c:'var(--teal)',v:ys.map(a=>dv(a.e,a.n))},{l:'Unemployment rate (sample)',c:'var(--amb)',v:ys.map(a=>a.ur)}];const mx=Math.max(...S[0].v,.1)*1.15,x=i=>p+i*(W-2*p)/(ys.length-1),y=v=>H-p-v/mx*(H-2*p);
+$('trend').innerHTML=`<svg viewBox="0 0 ${W} ${H}" width="100%">${S.map(s=>`<polyline fill="none" stroke="${s.c}" stroke-width="2.5" points="${s.v.map((v,i)=>x(i)+','+y(v)).join(' ')}"/>${s.v.map((v,i)=>`<circle cx="${x(i)}" cy="${y(v)}" r="3.5" fill="${s.c}"/><text x="${x(i)}" y="${y(v)-8}" text-anchor="middle">${pc(v)}</text>`).join('')}`).join('')}${M.y.map((t,i)=>`<text x="${x(i)}" y="${H-8}" text-anchor="middle">${t}</text>`).join('')}</svg><div class="leg">${S.map(s=>`<span><i style="background:${s.c}"></i>${s.l}</span>`).join('')}</div>`}
+function render(){const rs=rows(),a=ag(rs),e=emp(rs);
+document.querySelectorAll('nav button').forEach((b,i)=>b.classList.toggle('on',i==cur));document.querySelectorAll('.page').forEach((p,i)=>p.classList.toggle('on',i==cur));
+const kp=cur==1?[['Average monthly earnings',inr(a.avg)],['Median monthly earnings',inr(med(e))],['Highest monthly earnings',inr(Math.max(0,...e.map(r=>r[8]||0)))],['Lowest monthly earnings',e.length?inr(Math.min(...e.map(r=>r[8]))):'-'],['Employed records (n)',n0(a.c)]]:[['Total records',n0(a.n)],['Total employed',n0(a.e)],['Total unemployed',n0(a.u)],['Outside labour force',n0(a.o)],['Employment share',pc(dv(a.e,a.n))],['Avg monthly earnings',inr(a.avg)]];
+$('kpis').innerHTML=kp.map(([t,v])=>`<div class="kpi"><b>${v}</b><span>${t}</span></div>`).join('');
+const t=a.n||1,cs=`conic-gradient(var(--teal) 0 ${a.e/t*100}%,var(--amb) 0 ${(a.e+a.u)/t*100}%,var(--slate) 0)`;
+$('donut').innerHTML=`<div class="ring" style="background:${cs}"><div>${pc(a.e/t)}<small>employed</small></div></div><div>${[['s0','Employed',a.e],['s1','Unemployed',a.u],['s2','Outside labour force',a.o]].map(([c,l,v])=>`<div class="row" style="grid-template-columns:14px 1fr auto"><i class="${c}" style="width:10px;height:10px;border-radius:3px"></i><span>${l}</span><span class="val">${n0(v)} (${pc(v/t)})</span></div>`).join('')}<div class="note">Unemployment share of all records: ${pc(a.u/t)}<br>Unemployment rate, sample labour force: ${pc(a.ur)}</div></div>`;
+line(rs);
+hbar('topst',grp(e,1,'s').map(g=>({k:g.k,i:g.i,v:g.rs.length})).sort((x,y)=>y.v-x.v).slice(0,10),'s',x=>n0(x.v));
+stack('gstack',grp(rs,3,'g'),'g');stack('astack',grp(rs,2,'a'),'a');
+earnBars('eEdu',rs,5,'e');earnBars('eInd',rs,6,'i',null,1);earnBars('eGen',rs,3,'g','g');earnBars('eAge',rs,4,'ag');earnBars('eAre',rs,2,'a','a');earnBars('eYr',rs,0,'y','y');
+stack('dAge',grp(rs,4,'ag'));stack('dEdu',grp(rs,5,'e'));
+hbar('dInd',grp(e,6,'i').map(g=>({k:g.k,i:g.i,v:g.rs.length})).sort((x,y)=>y.v-x.v),null,x=>`${n0(x.v)} · ${pc(dv(x.v,e.length))}`);
+$('mx').innerHTML=`<table><tr><th>State/UT</th><th>n</th><th>Employed</th><th>Unemp.</th><th>Outside LF</th><th>Emp. %</th></tr>${grp(rs,1,'s').filter(g=>g.rs.length).map(g=>({k:g.k,a:ag(g.rs)})).sort((x,y)=>y.a.n-x.a.n).map(({k,a})=>`<tr><td>${k}${a.n<30?' ⚠':''}</td><td>${a.n}</td><td>${a.e}</td><td>${a.u}</td><td>${a.o}</td><td>${a.n<30?'-':pc(a.e/a.n)}</td></tr>`).join('')}</table>`;
+insights(rs,e,a)}
+const med=e=>{const v=e.map(r=>r[8]).filter(x=>x!=null).sort((a,b)=>a-b);return v.length?(v[v.length>>1]+v[(v.length-1)>>1])/2:0};
+function insights(rs,e,a){const top=(i,key,f,mx=true)=>{const l=grp(e,i,key).filter(g=>g.rs.length).map(g=>({k:g.k,v:f(g.rs),n:g.rs.length}));l.sort((x,y)=>mx?y.v-x.v:x.v-y.v);return l[0]},av=r=>ag(r).avg;
+const L=[];if(!e.length){$('ins').innerHTML='<li>No employed records in this selection. Clear a filter.</li>';return}
+const ed=top(5,'e',av),edl=top(5,'e',av,false),ind=top(6,'i',av),indl=top(6,'i',av,false),big=top(6,'i',r=>r.length),st=top(1,'s',r=>r.length),yh=top(0,'y',av),yl=top(0,'y',av,false);
+L.push(`${pc(dv(a.e,a.n))} of ${n0(a.n)} records are employed; the sample unemployment rate is ${pc(a.ur)} (unemployed ÷ labour force).`);
+L.push(`Highest average earnings by education: ${ed.k} (${inr(ed.v)}, n=${ed.n}); lowest: ${edl.k} (${inr(edl.v)}, n=${edl.n}).`);
+L.push(`Highest-paying industry: ${ind.k} (${inr(ind.v)}); lowest: ${indl.k} (${inr(indl.v)}).`);
+L.push(`Largest industry by employed records: ${big.k} (${pc(big.v/e.length)} of employed).`);
+L.push(`Most employed records: ${st.k} (${st.v}).`);
+if(yh.k!=yl.k)L.push(`Average earnings are highest in ${yh.k} (${inr(yh.v)}) and lowest in ${yl.k} (${inr(yl.v)}).`);
+const gm=av(e.filter(r=>r[3]==1)),gf=av(e.filter(r=>r[3]==0)),au=av(e.filter(r=>r[2]==1)),ar=av(e.filter(r=>r[2]==0));
+if(gm&&gf)L.push(`Male average ${inr(gm)} vs female ${inr(gf)}: a gap of ${inr(Math.abs(gm-gf))}.`);
+if(au&&ar)L.push(`Urban average ${inr(au)} vs rural ${inr(ar)}: a gap of ${inr(Math.abs(au-ar))}.`);
+if(a.n<100)L.push('Small selection (n&lt;100): treat these patterns with caution.');
+$('ins').innerHTML=L.map(x=>`<li>${x}</li>`).join('')}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(b){cur=+b.dataset.p;render();return}
+const r=e.target.closest('[data-k]');if(r){const k=r.dataset.k,v=+r.dataset.v;F[k]=F[k]===v?null:v;sync();render()}
+if(e.target.id=='rst'){for(const k in F)F[k]=null;sync();render()}});
+document.addEventListener('change',e=>{const k=e.target.dataset.f;if(k){F[k]=e.target.value===''?null:+e.target.value;render()}});
+function sync(){document.querySelectorAll('select[data-f]').forEach(s=>s.value=F[s.dataset.f]==null?'':F[s.dataset.f])}
+render();}
+document.getElementById('fi').onchange=async e=>{
+const f=e.target.files[0];if(!f)return;
+const wb=XLSX.read(await f.arrayBuffer()),ws=wb.Sheets['Large_Dataset_1500'];
+if(!ws){alert('Sheet Large_Dataset_1500 not found');return}
+const J=XLSX.utils.sheet_to_json(ws,{defval:null}),u=c=>[...new Set(J.map(r=>String(r[c]).trim()))].sort();
+const M={y:u('Survey_Year'),s:u('State_UT'),a:['Rural','Urban'],g:['Female','Male'],ag:u('Age_Group'),
+e:['No formal schooling','Primary','Secondary','Higher secondary','Graduate','Postgraduate'],i:u('Broad_Industry'),l:['Employed','Unemployed','Outside labour force']};
+const ix=(k,v)=>M[k].indexOf(String(v).trim());
+const D=J.map(r=>[ix('y',r.Survey_Year),ix('s',r.State_UT),ix('a',r.Area),ix('g',r.Gender),ix('ag',r.Age_Group),ix('e',r.Education_Level),ix('i',r.Broad_Industry),ix('l',r.Labour_Status),typeof r.Monthly_Earnings_INR==='number'?Math.round(r.Monthly_Earnings_INR):null]);
+document.getElementById('ld').remove();document.getElementById('app').style.display='block';start(D,M);};
+</script></body></html>
